@@ -1,0 +1,36 @@
+// The German text of the assistant Ask Precedent. German is the reference.
+
+export const deAssistant = {
+  "assistant.title": "Ask Precedent",
+  "assistant.open": "Precedent fragen",
+  "assistant.close": "Schliessen",
+  "assistant.intro": "Fragen Sie nach den Urteilen des Quartals, nach den Entscheiden des Teams, nach der Rechtsprechung oder danach, wie die App funktioniert. Jede Antwort nennt ihre Quellen.",
+  "assistant.placeholder": "Frage stellen…",
+  "assistant.send": "Senden",
+  "assistant.working": "Arbeitet…",
+  "assistant.steps": "{count} Schritte · {time}",
+  "assistant.failed": "Die Antwort ist fehlgeschlagen. Bitte erneut fragen.",
+  "assistant.example.read": "Welche Urteile dieses Quartals sollte ich zuerst lesen, und warum?",
+  "assistant.example.check": "Welche abgelehnten Urteile dieses Quartals haben das Flag «Prüfen», und worin liegt der Suva-Bezug?",
+  "assistant.example.caselaw": "Wie hat sich die Rechtsprechung zum Meniskusriss als Listenverletzung entwickelt?",
+  "assistant.example.changes": "Welche Urteile dieses Quartals werden BGE oder ändern die Rechtsprechung?",
+  "assistant.tool.quarters": "Quartale gezählt",
+  "assistant.tool.exclusions": "Ausschlussgründe gezählt",
+  "assistant.tool.rulings": "Urteile gesucht",
+  "assistant.tool.ruling": "Urteil gelesen",
+  "assistant.tool.considerations": "Erwägungen gelesen",
+  "assistant.tool.decisions": "Entscheide des Teams gelesen",
+  "assistant.tool.app_guide": "Anleitung gelesen",
+  "assistant.tool.today": "Datum geprüft",
+  "assistant.tool.line": "Rechtsprechung verfolgt",
+  "assistant.tool.cited_by": "Zitierungen gesucht",
+  "assistant.tool.precedent": "Präjudiz gelesen",
+  "assistant.tool.search_holdings": "Leitsätze gesucht",
+  "assistant.tool.other": "Werkzeug",
+  "assistant.keys": "Enter\u00a0fragt · Esc\u00a0schliesst · {shortcut}\u00a0öffnet",
+  "assistant.search": "Precedent etwas fragen…",
+  "assistant.side": "Rechts andocken",
+  "assistant.float": "Als Suche in der Mitte",
+} as const;
+
+export type AssistantKey = keyof typeof deAssistant;

@@ -1,0 +1,93 @@
+# Standalone Azure Container Apps specification for a co-located Suva deployment.
+# Replace every <PLACEHOLDER> before running:
+#   az containerapp create --name suva-app --resource-group <RESOURCE_GROUP> --yaml infra/azure/containerapp.yaml
+location: <AZURE_LOCATION>
+name: suva-app
+resourceGroup: <RESOURCE_GROUP>
+type: Microsoft.App/containerApps
+identity:
+  type: UserAssigned
+  userAssignedIdentities:
+    <MANAGED_IDENTITY_RESOURCE_ID>: {}
+properties:
+  managedEnvironmentId: <MANAGED_ENVIRONMENT_RESOURCE_ID>
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      external: true
+      targetPort: 80
+      transport: auto
+    registries:
+      - server: <ACR_NAME>.azurecr.io
+        identity: <MANAGED_IDENTITY_RESOURCE_ID>
+    secrets:
+      - name: suva-database-url
+        value: <SUVA_DATABASE_URL>
+      - name: llm-api-key
+        value: <LLM_API_KEY>
+  template:
+    containers:
+      - name: web
+        image: <ACR_NAME>.azurecr.io/suva-web:<IMAGE_TAG>
+        resources:
+          cpu: 0.25
+          memory: 0.5Gi
+        env:
+          - name: SUVA_SITE
+            value: ":80"
+          - name: SUVA_API_UPSTREAM
+            value: localhost:8800
+          - name: SUVA_AUTH
+            value: "off"
+      - name: api
+        image: <ACR_NAME>.azurecr.io/suva-api:<IMAGE_TAG>
+        resources:
+          cpu: 1.0
+          memory: 2Gi
+        env:
+          - name: SUVA_DATABASE_URL
+            secretRef: suva-database-url
+          - name: LLM_API_KEY
+            secretRef: llm-api-key
+          - name: LLM_NAME
+            value: <LLM_NAME>
+          - name: LLM_BASE_URL
+            value: <LLM_BASE_URL>
+          - name: SUVA_LAW_WATCH
+            value: "on"
+          - name: FX_PROTOCOL
+            value: openai-chat-completions
+          - name: FX_SYSTEM_MESSAGES
+            value: merged
+          - name: FX_EFFORT
+            value: low
+        volumeMounts:
+          - volumeName: suva-data
+            mountPath: /app/data
+        probes:
+          - type: Startup
+            httpGet:
+              path: /api/health
+              port: 8800
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 24
+          - type: Liveness
+            httpGet:
+              path: /api/health
+              port: 8800
+            periodSeconds: 30
+            failureThreshold: 3
+          - type: Readiness
+            httpGet:
+              path: /api/health
+              port: 8800
+            periodSeconds: 10
+            failureThreshold: 3
+    scale:
+      minReplicas: 1
+      maxReplicas: 1
+    volumes:
+      - name: suva-data
+        storageName: suva-data
+        storageType: AzureFile

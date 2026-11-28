@@ -1,0 +1,138 @@
+# Local Langfuse for tracing the model calls (make up / make down). Development only; nothing here is part of the
+# submitted solution. Images and Langfuse settings follow the upstream Langfuse self-hosting guide. Every secret below
+# is a local default for a stack that listens on 127.0.0.1 only.
+name: suva-langfuse
+
+x-langfuse-env: &langfuse-env
+  HOSTNAME: "0.0.0.0"
+  NEXTAUTH_URL: "http://localhost:33100"
+  DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/postgres"
+  SALT: "local-langfuse-salt"
+  ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+  TELEMETRY_ENABLED: "false"
+  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+  LANGFUSE_MIGRATION_V4_WRITE_MODE: events_only
+  LANGFUSE_MIGRATION_V4_NATIVE_OTEL_BEHAVIOUR: direct
+  LANGFUSE_BACKGROUND_MIGRATION_V4_ENABLE_HISTORIC_BACKFILL: "false"
+  CLICKHOUSE_MIGRATION_URL: "clickhouse://clickhouse:9000"
+  CLICKHOUSE_URL: "http://clickhouse:8123"
+  CLICKHOUSE_USER: "clickhouse"
+  CLICKHOUSE_PASSWORD: "clickhouse"
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: "langfuse"
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: "auto"
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: "minio"
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: "miniosecret"
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: "http://minio:9000"
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: "events/"
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: "langfuse"
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: "auto"
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: "minio"
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: "miniosecret"
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: "http://localhost:33190"
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: "media/"
+  LANGFUSE_S3_BATCH_EXPORT_ENABLED: "false"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  REDIS_AUTH: "local-langfuse-redis"
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.4.5.143
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+    volumes: [clickhouse:/var/lib/clickhouse]
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
+    healthcheck:
+      # Langfuse migrates over the native port (9000), so wait for a native-protocol query, not only HTTP.
+      test: ["CMD", "clickhouse-client", "--user", "clickhouse", "--password", "clickhouse", "--query", "SELECT 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    command: --requirepass local-langfuse-redis --maxmemory-policy noeviction
+    volumes: [redis:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a local-langfuse-redis ping | grep PONG"]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+
+  minio:
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: miniosecret
+    ports: ["127.0.0.1:33190:9000"]
+    volumes: [minio:/data]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 1s
+      timeout: 5s
+      retries: 10
+
+  langfuse-web:
+    image: langfuse/langfuse:4.70.1@sha256:047d9fba24ae98628d488f9978229815758901e72f45d409fc79909b3050f99b
+    platform: linux/amd64
+    depends_on:
+      clickhouse: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    ports: ["127.0.0.1:33100:3000"]
+    environment:
+      <<: *langfuse-env
+      NEXTAUTH_SECRET: "local-nextauth-secret"
+      LANGFUSE_INIT_ORG_ID: "knowledgeobjects"
+      LANGFUSE_INIT_ORG_NAME: "KnowledgeObjects"
+      LANGFUSE_INIT_PROJECT_ID: "suva"
+      LANGFUSE_INIT_PROJECT_NAME: "Suva"
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: "pk-lf-local-suva"
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: "sk-lf-local-suva"
+      LANGFUSE_INIT_USER_EMAIL: "dev@suva.local"
+      LANGFUSE_INIT_USER_NAME: "Suva Dev"
+      LANGFUSE_INIT_USER_PASSWORD: "suva-local-dev"
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/public/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:4.70.1@sha256:f0e5a5bfed00c54862568aced6c36eae83d4e33b40074b3a2e928a5854b05929
+    platform: linux/amd64
+    depends_on:
+      langfuse-web: {condition: service_healthy}
+    environment:
+      <<: *langfuse-env
+      QUEUE_CONSUMER_V4_LEGACY_API_USAGE_QUEUE_IS_ENABLED: "false"
+      NODE_OPTIONS: --max-old-space-size=768
+
+volumes:
+  clickhouse:
+  postgres:
+  redis:
+  minio:

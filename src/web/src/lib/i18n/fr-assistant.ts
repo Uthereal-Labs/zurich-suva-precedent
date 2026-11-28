@@ -1,0 +1,36 @@
+// The French text of the assistant Ask Precedent.
+
+import type { AssistantKey } from "./de-assistant";
+
+export const frAssistant: Record<AssistantKey, string> = {
+  "assistant.title": "Ask Precedent",
+  "assistant.open": "Demander à Precedent",
+  "assistant.close": "Fermer",
+  "assistant.intro": "Posez une question sur les arrêts du trimestre, les décisions de l'équipe, la jurisprudence ou le fonctionnement de l'application. Chaque réponse cite ses sources.",
+  "assistant.placeholder": "Poser une question…",
+  "assistant.send": "Envoyer",
+  "assistant.working": "En cours…",
+  "assistant.steps": "{count} étapes · {time}",
+  "assistant.failed": "La réponse a échoué. Veuillez reposer la question.",
+  "assistant.example.read": "Quels arrêts de ce trimestre dois-je lire en premier, et pourquoi ?",
+  "assistant.example.check": "Quels arrêts écartés de ce trimestre portent la mention « À vérifier », et quel est le lien avec la Suva ?",
+  "assistant.example.caselaw": "Comment la jurisprudence sur la déchirure du ménisque comme lésion assimilée a-t-elle évolué ?",
+  "assistant.example.changes": "Quels arrêts de ce trimestre seront publiés aux ATF ou modifient la jurisprudence ?",
+  "assistant.tool.quarters": "Trimestres comptés",
+  "assistant.tool.exclusions": "Motifs d'exclusion comptés",
+  "assistant.tool.rulings": "Arrêts recherchés",
+  "assistant.tool.ruling": "Arrêt lu",
+  "assistant.tool.considerations": "Considérants lus",
+  "assistant.tool.decisions": "Décisions de l'équipe lues",
+  "assistant.tool.app_guide": "Guide lu",
+  "assistant.tool.today": "Date vérifiée",
+  "assistant.tool.line": "Jurisprudence suivie",
+  "assistant.tool.cited_by": "Citations recherchées",
+  "assistant.tool.precedent": "Précédent lu",
+  "assistant.tool.search_holdings": "Principes recherchés",
+  "assistant.tool.other": "Outil",
+  "assistant.keys": "Entrée\u00a0envoie · Échap\u00a0ferme · {shortcut}\u00a0ouvre",
+  "assistant.search": "Demandez quelque chose à Precedent…",
+  "assistant.side": "Ancrer à droite",
+  "assistant.float": "Recherche au centre",
+};

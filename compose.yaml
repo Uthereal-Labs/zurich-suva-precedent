@@ -1,0 +1,63 @@
+# The whole app on one host: `make stack` (build and start), `make stack-load` (load the pipeline data).
+# Locally, `make db` starts only the database for development. Settings come from the environment or `.env`.
+name: suva
+
+services:
+  db:
+    image: postgres:17.6
+    environment:
+      POSTGRES_USER: suva
+      POSTGRES_PASSWORD: ${SUVA_DB_PASSWORD:-suva}
+      POSTGRES_DB: suva
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U suva -d suva"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/app/api.Dockerfile
+      args:
+        FX_REVISION: ${FX_REVISION:-}  # make stack sets it (the Makefile pins it)
+    environment:
+      SUVA_DATABASE_URL: postgresql+psycopg://suva:${SUVA_DB_PASSWORD:-suva}@db:5432/suva
+      LLM_NAME: ${LLM_NAME:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PRICE_INPUT: ${LLM_PRICE_INPUT:-0}
+      LLM_PRICE_OUTPUT: ${LLM_PRICE_OUTPUT:-0}
+      LLM_BUDGET_USD: ${LLM_BUDGET_USD:-5}
+      SUVA_LAW_WATCH: ${SUVA_LAW_WATCH:-on}  # refresh the law watch at start and every day (suva.lawwatch)
+    volumes:
+      # The pipeline files: the term base reads them, and `make stack-load` loads them into the database.
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8800/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/app/web.Dockerfile
+    ports:
+      - "${SUVA_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db:

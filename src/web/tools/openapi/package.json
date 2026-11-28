@@ -1,0 +1,10 @@
+{
+  "name": "suva-openapi-tools",
+  "private": true,
+  "description": "Generates src/api/schema.ts from openapi.json. A separate package, because openapi-typescript needs the TypeScript 5 compiler API and the app uses TypeScript 7.",
+  "type": "module",
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

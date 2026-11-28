@@ -1,0 +1,35 @@
+# Serve the built app; send the API calls to the API container.
+# SUVA_SITE is the site address: ":80" locally, the hostname on a server (Caddy then gets a TLS certificate).
+# SUVA_AUTH=on asks for the shared user SUVA_AUTH_USER with the bcrypt hash SUVA_AUTH_HASH.
+(auth-off) {
+}
+
+(auth-on) {
+	basic_auth {
+		{$SUVA_AUTH_USER} {$SUVA_AUTH_HASH}
+	}
+}
+
+{$SUVA_SITE::80} {
+	import auth-{$SUVA_AUTH:off}
+	encode gzip
+	handle /api/* {
+		# SUVA_API_UPSTREAM is the API address. Azure Container Apps routes by the Host header, so send the upstream's.
+		reverse_proxy {$SUVA_API_UPSTREAM:api:8800} {
+			header_up Host {upstream_hostport}
+		}
+	}
+	# The build puts a content hash in each file name under /assets, so a browser keeps them. index.html changes
+	# with each build: the browser checks it each time.
+	handle /assets/* {
+		root * /srv
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+	handle {
+		root * /srv
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

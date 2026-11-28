@@ -1,0 +1,194 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "jsx-a11y"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/jsx-key": "error",
+    "react/no-array-index-key": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "no-console": "error",
+    "eqeqeq": "error",
+    "max-lines": [
+      "error",
+      {
+        "max": 300,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "fetch",
+        "message": "Call the API through the hooks in src/api (see AGENTS.md, Code)."
+      },
+      {
+        "name": "localStorage",
+        "message": "Keep state on the server or in the URL (see AGENTS.md, Code)."
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["useMemo", "useCallback", "memo"],
+            "message": "The React Compiler memoizes components and hooks. Do not memoize by hand (AGENTS.md, Code)."
+          }
+        ],
+        "patterns": [
+          {
+            "group": [
+              "**/api/schema"
+            ],
+            "message": "Import API types from src/api, not from the generated schema file."
+          },
+          {
+            "group": [
+              "@base-ui/react",
+              "@base-ui/react/*"
+            ],
+            "message": "Use the wrappers in src/components/ui (see AGENTS.md, Components)."
+          }
+        ]
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    // The virtual list (src/lib/virtualList.ts) starts and updates the virtualizer through its mount API.
+    "no-underscore-dangle": ["error", { "allow": ["_didMount", "_willUpdate"] }],
+    // A table cell holds its figure in nested layout spans; the default depth of 2 does not reach it.
+    "jsx-a11y/control-has-associated-label": ["error", { "depth": 3 }],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": [
+          "**/*.css",
+          "@fontsource*/**",
+          "@fontsource-variable/**"
+        ]
+      }
+    ],
+    "import/no-default-export": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/api/**"
+      ],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": [
+        "src/components/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "importNames": ["useMemo", "useCallback", "memo"],
+                "message": "The React Compiler memoizes components and hooks. Do not memoize by hand (AGENTS.md, Code)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@base-ui/react",
+                  "@base-ui/react/*"
+                ],
+                "message": "Use the wrappers in src/components/ui (see AGENTS.md, Components)."
+              },
+              {
+                "group": [
+                  "**/api/schema"
+                ],
+                "message": "Import API types from src/api, not from the generated schema file."
+              },
+              {
+                "group": [
+                  "**/pages/**"
+                ],
+                "message": "Components do not import pages (AGENTS.md, Components)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/ui/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "importNames": ["useMemo", "useCallback", "memo"],
+                "message": "The React Compiler memoizes components and hooks. Do not memoize by hand (AGENTS.md, Code)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "**/api",
+                  "**/api/**"
+                ],
+                "message": "UI primitives hold no data: pass it in as props (AGENTS.md, Components)."
+              },
+              {
+                "group": [
+                  "**/pages/**",
+                  "../*/**",
+                  "!../ui/**"
+                ],
+                "message": "UI primitives import only from src/components/ui and src/lib (AGENTS.md, Components)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    // The language choice is a viewer preference: it may stay in localStorage (AGENTS.md, State).
+    {
+      "files": [
+        "src/lib/i18n/index.tsx"
+      ],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "fetch",
+            "message": "Call the API through the hooks in src/api (see AGENTS.md, Code)."
+          }
+        ]
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "src/api/schema.ts"
+  ]
+}

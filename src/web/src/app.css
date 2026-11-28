@@ -1,0 +1,561 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+/* Suva's own colours: orange marks relevance, topaz marks interaction, the hatch marks grade 2 ("worth a look").
+   Tailwind's own palette is off: only the tokens below exist. */
+@theme {
+  --color-*: initial;
+  --color-orange: #ff8200;
+  --color-orange-soft: #fff1e0;
+  --color-orange-ink: #8a4500;
+  --color-topaz: #00b8cf;
+  --color-topaz-ink: #006f7e;
+  --color-topaz-soft: #e3f7fa;
+  --color-ink: #12171c;
+  --color-text: #2a323a;
+  --color-muted: #66707b;
+  --color-faint: #98a1ab;
+  --color-line: #e1e5e9;
+  --color-panel: #f4f6f8;
+  --color-vol: #d5dbe1;
+  --color-ok: #208048;
+  --color-bad: #cc3333;
+  /* The white ground of the app and of floating layers. */
+  --color-surface: #fff;
+  /* Text and marks on a dark (ink) fill: toast, pressed option, tooltip. */
+  --color-on-ink: #fff;
+  /* Text on a topaz fill: the primary button and the profile badge. */
+  --color-on-topaz: #04262c;
+  --color-on-topaz-badge: #06323a;
+  --color-topaz-hover: #12c6dc;
+  /* The dashed edge of actions that wait for an approval. */
+  --color-line-dashed: #c3cad1;
+  /* The axis of the top strip; the third share of a stacked bar. */
+  --color-axis: #c5ccd3;
+  /* The case-law alert on its soft ground. */
+  --color-bad-soft: #faebeb;
+  /* Floating layers only (AGENTS.md, Visual language): menus and previews, dialogs. */
+  --shadow-float: 0 12px 32px -8px rgba(18, 23, 28, 0.18);
+  --shadow-dialog: 0 24px 60px -12px rgba(18, 23, 28, 0.3);
+  /* The hero band of the top strip and the cover page: Suva topaz from deep to light, with Suva orange light. */
+  --color-hero-deep: #005d6a;
+  --color-hero-mid: #0092a6;
+  --color-hero-high: #00a5ba;
+  --color-hero-amber: #ffa040;
+  --color-hero-shade: #002830;
+    --font-sans: "Instrument Sans Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-text);
+    background: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-topaz);
+    outline-offset: 2px;
+  }
+  /* Controls in the top strip sit close together: keep the ring tight so it does not cross a neighbour. */
+  [data-strip] :focus-visible {
+    outline-offset: 1px;
+    position: relative;
+    z-index: 1;
+  }
+  ::selection {
+    background: var(--color-topaz-soft);
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+@utility case {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+@utility hatch {
+  background: repeating-linear-gradient(135deg, var(--color-topaz) 0 1.6px, transparent 1.6px 3.4px);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 18px;
+    border: 1px solid var(--color-line);
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    white-space: nowrap;
+    transition: border-color 0.12s var(--ease-out-soft), background 0.12s var(--ease-out-soft), transform 0.12s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      border-color: var(--color-ink);
+    }
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .btn-primary {
+    background: var(--color-topaz);
+    border-color: var(--color-topaz);
+    color: var(--color-on-topaz);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--color-topaz-hover);
+      border-color: var(--color-topaz-hover);
+    }
+  }
+  .btn-sm {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    border-radius: 15px;
+  }
+  .seg {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .seg > button {
+    position: relative;
+    isolation: isolate;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 15px;
+    color: var(--color-muted);
+    font-weight: 500;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: background 0.12s var(--ease-out-soft), color 0.12s var(--ease-out-soft), transform 0.12s var(--ease-out-soft);
+  }
+  .seg > button:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .seg > button:hover {
+      color: var(--color-ink);
+    }
+  }
+  .seg > button[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+  /* With a sliding pill the pill paints the pressed state. */
+  .seg > button[aria-pressed="true"]:has(> .seg-pill) {
+    background: transparent;
+  }
+  .seg-pill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 15px;
+    background: var(--color-ink);
+  }
+  .seg > button > b {
+    font-weight: 600;
+    margin-left: 5px;
+    color: var(--color-muted);
+  }
+  .seg > button[aria-pressed="true"] > b {
+    color: color-mix(in srgb, var(--color-on-ink) 70%, transparent);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--color-panel);
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+  .tag-alert {
+    background: var(--color-orange-soft);
+    color: var(--color-orange-ink);
+  }
+  /* A case-law alert: the ruling moves case law. */
+  .tag-bad {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--color-bad-soft);
+    color: var(--color-bad);
+    font-weight: 600;
+  }
+  /* A hint to open a rejected ruling first: an outline, so it does not read as a fact of the ruling. */
+  .tag-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .th {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--color-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .th[data-sort] {
+    color: var(--color-ink);
+  }
+  .h-page {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .h-sec {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .field {
+    height: 36px;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+  .field:focus-within {
+    outline: none;
+    border-color: var(--color-topaz);
+    box-shadow: 0 0 0 3px var(--color-topaz-soft);
+  }
+  textarea.field {
+    height: auto;
+    padding: 10px 12px;
+    line-height: 1.56;
+    resize: vertical;
+  }
+  .prose-legal p {
+    margin: 0 0 10px;
+    font-size: 13.8px;
+    line-height: 1.58;
+    hyphens: auto;
+    text-wrap: pretty;
+  }
+  /* About 72 characters per line. In Instrument Sans one "ch" (the width of "0") is wider than an average
+     letter, so 72ch gave about 100 characters; 52ch gives about 72. */
+  .original-text {
+    max-width: 52ch;
+  }
+  .summary-text p {
+    line-height: 1.6;
+  }
+  .summary-blocks p {
+    margin-bottom: 8px;
+  }
+  .ref {
+    color: var(--color-topaz-ink);
+    font-weight: 500;
+    white-space: nowrap;
+    border-radius: 3px;
+  }
+  .ref {
+    transition: background-color 0.12s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .ref:hover {
+      background: var(--color-topaz-soft);
+    }
+  }
+  /* Floating layers grow from their trigger. No delay or motion while the pointer moves between neighbours. */
+  .float-pop {
+    transform-origin: var(--transform-origin);
+    transition: opacity 0.12s var(--ease-out-soft), transform 0.12s var(--ease-out-soft);
+  }
+  .float-pop[data-starting-style],
+  .float-pop[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  .float-pop[data-ending-style] {
+    transition-duration: 0.09s;
+  }
+  .float-pop[data-instant] {
+    transition: none;
+  }
+  .menu-pop {
+    transform-origin: var(--transform-origin);
+    transition: opacity 0.18s var(--ease-out-soft), transform 0.18s var(--ease-out-soft);
+  }
+  .menu-pop[data-starting-style],
+  .menu-pop[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  .menu-pop[data-ending-style] {
+    transition-duration: 0.12s;
+  }
+  .tip {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    max-width: 280px;
+  }
+  /* The top strip and the cover page: Suva topaz with Suva orange light behind reeded glass (AGENTS.md, Hero). */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-on-ink);
+    background:
+      radial-gradient(52% 150% at 97% 118%, color-mix(in srgb, var(--color-orange) 95%, transparent) 0%, color-mix(in srgb, var(--color-orange) 45%, transparent) 36%, transparent 66%),
+      radial-gradient(36% 110% at 74% -12%, color-mix(in srgb, var(--color-hero-amber) 28%, transparent), transparent 62%),
+      radial-gradient(60% 160% at 18% -30%, color-mix(in srgb, var(--color-topaz) 90%, transparent), transparent 64%),
+      linear-gradient(100deg, var(--color-hero-deep) 0%, var(--color-topaz-ink) 38%, var(--color-hero-mid) 72%, var(--color-hero-high) 100%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface) 9%, transparent) 0,
+      transparent 30px,
+      color-mix(in srgb, var(--color-hero-shade) 12%, transparent) 76px
+    );
+  }
+  /* Frosted glass on the hero: tiles and controls. */
+  .glass {
+    background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-surface) 22%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+}
+
+/* Entrance: opacity, a small rise and a 4px blur. For first paint and pane swaps only, never for scrolled rows. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+  }
+}
+.enter {
+  animation: enter 0.32s var(--ease-out-soft) both;
+}
+/* After a citation jump: the paragraph keeps a topaz wash and a 2px bar for 1.2 s, then both fade over 1.6 s. */
+@keyframes flash {
+  0%,
+  42.86% {
+    background: var(--color-topaz-soft);
+    box-shadow: inset 2px 0 0 var(--color-topaz);
+    animation-timing-function: var(--ease-out-soft);
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+.flash {
+  animation: flash 2.8s both;
+}
+/* Printing the Briefing prints the open ruling only: case line, title, relevance and both summaries. */
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    background: var(--color-surface);
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+  [data-print="flow"] {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto !important;
+    overflow: visible !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  [data-print="stack"] {
+    display: block !important;
+  }
+  .prose-legal p {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+  [data-print="stack"] > * + * {
+    margin-top: 18px;
+  }
+  .enter {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .flash {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/* On topaz the hatching of grade 2 is white, so it stays visible. Outside the layers, so it wins over the utility. */
+.hero .hatch,
+[data-strip] .hatch {
+  background: repeating-linear-gradient(135deg, var(--color-on-ink) 0 1.6px, transparent 1.6px 3.4px);
+}
+
+/* A soft light ripples across the glass bars of the cover page from right to left, then rests. It shows only on
+   the edges of the bars. */
+.cover-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(80deg, transparent 0%, color-mix(in srgb, var(--color-surface) 20%, transparent) 50%, transparent 100%) no-repeat;
+  background-size: 38% 100%;
+  mask-image: repeating-linear-gradient(90deg, var(--color-ink) 0, transparent 22px, transparent 54px, var(--color-ink) 76px);
+  animation: cover-ripple 9s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+}
+@keyframes cover-ripple {
+  0% {
+    background-position: 145% 0;
+  }
+  55%,
+  100% {
+    background-position: -45% 0;
+  }
+}
+
+/* On the hero band a selection is dark teal with white text: the default light selection is not visible there. */
+[data-strip] ::selection,
+[data-cover] ::selection {
+  background: var(--color-hero-shade);
+  color: var(--color-on-ink);
+}
+
+/* The title of the strip: once, when the app opens and when the cover lands, a band of Suva orange sweeps across
+   its letters from left to right and leaves them white. Part of the hero exception (see AGENTS.md). */
+.title-swoosh {
+  background: linear-gradient(100deg, var(--color-on-ink) 0 40%, var(--color-orange) 50%, var(--color-on-ink) 60% 100%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  color: transparent;
+  animation: title-swoosh 1.8s ease-in-out 0.3s both;
+}
+@keyframes title-swoosh {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* The colons of the split-flap clock blink each second. */
+.clock-colon {
+  animation: clock-blink 1s steps(1, end) infinite;
+}
+@keyframes clock-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* The button "Ask Precedent": a soft light glints across it from left to right every 15 seconds, then rests. */
+.ask-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, var(--color-on-ink) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  opacity: 0.45;
+  animation: ask-glint 15s var(--ease-out-soft) 2s infinite;
+}
+@keyframes ask-glint {
+  0% {
+    background-position: 160% 0;
+  }
+  8%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+/* The guided tour: the step's element stays lit, the rest of the screen dims. */
+.tour-spot {
+  position: fixed;
+  z-index: 60;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--color-topaz), 0 0 0 9999px color-mix(in srgb, var(--color-ink) 50%, transparent);
+  pointer-events: none;
+  transition: top 0.18s var(--ease-out-soft), left 0.18s var(--ease-out-soft), width 0.18s var(--ease-out-soft), height 0.18s var(--ease-out-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-ripple::after {
+    animation: none;
+    opacity: 0;
+  }
+  .title-swoosh {
+    animation: none;
+    background-position: 0 0;
+  }
+  .ask-glint::after {
+    animation: none;
+    opacity: 0;
+  }
+  .clock-colon {
+    animation: none;
+  }
+  .tour-spot {
+    transition: none;
+  }
+}

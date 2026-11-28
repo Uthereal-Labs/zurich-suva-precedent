@@ -1,0 +1,36 @@
+// The English text of the assistant Ask Precedent.
+
+import type { AssistantKey } from "./de-assistant";
+
+export const enAssistant: Record<AssistantKey, string> = {
+  "assistant.title": "Ask Precedent",
+  "assistant.open": "Ask Precedent",
+  "assistant.close": "Close",
+  "assistant.intro": "Ask about the rulings of the quarter, the team's decisions, case law, or how the app works. Every answer cites its sources.",
+  "assistant.placeholder": "Ask a question…",
+  "assistant.send": "Send",
+  "assistant.working": "Working…",
+  "assistant.steps": "{count} steps · {time}",
+  "assistant.failed": "The answer failed. Please ask again.",
+  "assistant.example.read": "Which rulings of this quarter should I read first, and why?",
+  "assistant.example.check": "Which rejected rulings of this quarter carry the Check flag, and what is the Suva angle?",
+  "assistant.example.caselaw": "How has the case law on a meniscus tear as a listed injury developed?",
+  "assistant.example.changes": "Which rulings of this quarter will become leading cases (BGE) or change the case law?",
+  "assistant.tool.quarters": "Counted the quarters",
+  "assistant.tool.exclusions": "Counted the exclusion reasons",
+  "assistant.tool.rulings": "Searched rulings",
+  "assistant.tool.ruling": "Read a ruling",
+  "assistant.tool.considerations": "Read considerations",
+  "assistant.tool.decisions": "Read the team's decisions",
+  "assistant.tool.app_guide": "Read the user guide",
+  "assistant.tool.today": "Checked the date",
+  "assistant.tool.line": "Followed the case law",
+  "assistant.tool.cited_by": "Searched citations",
+  "assistant.tool.precedent": "Read a precedent",
+  "assistant.tool.search_holdings": "Searched holdings",
+  "assistant.tool.other": "Tool",
+  "assistant.keys": "Enter\u00a0to\u00a0ask · Esc\u00a0to\u00a0close · {shortcut}\u00a0to\u00a0open",
+  "assistant.search": "Ask Precedent anything…",
+  "assistant.side": "Dock to the side",
+  "assistant.float": "Float as search",
+};

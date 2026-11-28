@@ -1,0 +1,4525 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Suva case-law radar",
+    "description": "Federal Supreme Court rulings for Suva's legal experts: shortlist, reasons, summaries.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/quarters": {
+      "get": {
+        "tags": [
+          "quarters"
+        ],
+        "summary": "List Quarters",
+        "description": "The quarters with a shortlist, newest first.",
+        "operationId": "listQuarters",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QuarterOutput"
+                  },
+                  "type": "array",
+                  "title": "Response Listquarters"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/quarters/{quarter_id}/rulings": {
+      "get": {
+        "tags": [
+          "quarters"
+        ],
+        "summary": "List Rulings",
+        "description": "Every ruling of the quarter: the submitted list in its order, then review, then excluded.",
+        "operationId": "listRulings",
+        "parameters": [
+          {
+            "name": "quarter_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Quarter Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RulingRow"
+                  },
+                  "title": "Response Listrulings"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/quarters/{quarter_id}/reconciliation": {
+      "get": {
+        "tags": [
+          "quarters"
+        ],
+        "summary": "List Day Checks",
+        "description": "Each bger.ch daily list that names rulings of the quarter, against the rulings in the database.",
+        "operationId": "listDayChecks",
+        "parameters": [
+          {
+            "name": "quarter_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Quarter Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DayCheck"
+                  },
+                  "title": "Response Listdaychecks"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/quarters/{quarter_id}/legal-rules": {
+      "get": {
+        "tags": [
+          "quarters"
+        ],
+        "summary": "List Legal Rules",
+        "description": "The rules of law that the rulings of the quarter state (Knowledge objects), the newest ruling first.",
+        "operationId": "listLegalRules",
+        "parameters": [
+          {
+            "name": "quarter_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Quarter Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LegalRule"
+                  },
+                  "title": "Response Listlegalrules"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/quarters/{quarter_id}/law-watch": {
+      "get": {
+        "tags": [
+          "quarters"
+        ],
+        "summary": "Get Law Watch",
+        "description": "The watched acts in force, their recent changes (Fedlex) and the upcoming changes (Fedlex, Federal Assembly).",
+        "operationId": "getLawWatch",
+        "parameters": [
+          {
+            "name": "quarter_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Quarter Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LawWatchOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/rulings/{ruling_id}": {
+      "get": {
+        "tags": [
+          "rulings"
+        ],
+        "summary": "Get Ruling",
+        "description": "A ruling with its text, assessment, triage check, Knowledge objects and summaries. `ruling_id` is the\ncase number with \"-\" for \"/\" (\"8C_104-2024\").",
+        "operationId": "getRuling",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulingDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/decisions": {
+      "get": {
+        "tags": [
+          "decisions"
+        ],
+        "summary": "List Decisions",
+        "description": "The current decision of every ruling that an expert changed.",
+        "operationId": "listDecisions",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DecisionOutput"
+                  },
+                  "type": "array",
+                  "title": "Response Listdecisions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rulings/{ruling_id}/decision": {
+      "get": {
+        "tags": [
+          "decisions"
+        ],
+        "summary": "Get Decision",
+        "description": "The current decision of one ruling with its history.",
+        "operationId": "getDecision",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/rulings/{ruling_id}/events": {
+      "post": {
+        "tags": [
+          "decisions"
+        ],
+        "summary": "Record Event",
+        "description": "Record one decision of an expert; returns the new state of the ruling.",
+        "operationId": "recordEvent",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/GradeInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/EditInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ApproveInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RequestInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ActionInput"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "kind",
+                  "mapping": {
+                    "grade": "#/components/schemas/GradeInput",
+                    "edit": "#/components/schemas/EditInput",
+                    "approve": "#/components/schemas/ApproveInput",
+                    "unapprove": "#/components/schemas/ApproveInput",
+                    "request_summary": "#/components/schemas/RequestInput",
+                    "action": "#/components/schemas/ActionInput"
+                  }
+                },
+                "title": "Event"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/decisions/reset": {
+      "post": {
+        "tags": [
+          "decisions"
+        ],
+        "summary": "Reset Decisions",
+        "description": "Set every ruling back to the grade of the system. Undo it with the returned event.",
+        "operationId": "resetDecisions",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events/{event_id}": {
+      "delete": {
+        "tags": [
+          "decisions"
+        ],
+        "summary": "Undo Event",
+        "description": "Undo one event (also a reset).",
+        "operationId": "undoEvent",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/rulings/{ruling_id}/annotations": {
+      "get": {
+        "tags": [
+          "annotations"
+        ],
+        "summary": "List Annotations",
+        "description": "The highlights and comments of a ruling, oldest first.",
+        "operationId": "listAnnotations",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnnotationOutput"
+                  },
+                  "title": "Response Listannotations"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "annotations"
+        ],
+        "summary": "Add Annotation",
+        "description": "Save a highlight or a comment; returns all of the ruling.",
+        "operationId": "addAnnotation",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnotationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnnotationOutput"
+                  },
+                  "title": "Response Addannotation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/annotations/{annotation_id}": {
+      "delete": {
+        "tags": [
+          "annotations"
+        ],
+        "summary": "Delete Annotation",
+        "operationId": "deleteAnnotation",
+        "parameters": [
+          {
+            "name": "annotation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Annotation Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/rules": {
+      "get": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Get Rules",
+        "description": "The features and their points, the thresholds, and the measures on the labelled quarters.",
+        "operationId": "getRules",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesOutput"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Save Rules",
+        "description": "Save the points of the features and the thresholds: the grades of all rulings follow them.",
+        "operationId": "saveRules",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RulesInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Reset Rules",
+        "description": "Go back to the rules of the pipeline.",
+        "operationId": "resetRules",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rulings/{ruling_id}/jobs": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Start Job",
+        "description": "Start a job for one ruling. The request goes into the ruling's history (\"request_summary\").",
+        "operationId": "startJob",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "List Jobs",
+        "description": "The jobs of one ruling, newest first.",
+        "operationId": "listJobs",
+        "parameters": [
+          {
+            "name": "ruling_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ruling Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobOutput"
+                  },
+                  "title": "Response Listjobs"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Job",
+        "description": "One job with its status.",
+        "operationId": "getJob",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/assistant/turns": {
+      "post": {
+        "tags": [
+          "assistant"
+        ],
+        "summary": "Ask",
+        "description": "Start a turn. Follow it with `followTurn` (live steps) or `getTurn`.",
+        "operationId": "askAssistant",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurnOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assistant/turns/{turn_id}": {
+      "get": {
+        "tags": [
+          "assistant"
+        ],
+        "summary": "Get Turn",
+        "description": "A turn with its steps so far and, when it has ended, its answer.",
+        "operationId": "getTurn",
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Turn Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurnOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/assistant/turns/{turn_id}/events": {
+      "get": {
+        "tags": [
+          "assistant"
+        ],
+        "summary": "Follow Turn",
+        "description": "Server-sent events: each tool call as it ends (`step`), then the ended turn (`turn`).",
+        "operationId": "followTurn",
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Turn Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`step` events (StepOutput), then one `turn` event (TurnOutput).",
+            "content": {
+              "text/event-stream": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/assistant/turns/{turn_id}/transcript": {
+      "get": {
+        "tags": [
+          "assistant"
+        ],
+        "summary": "Get Transcript",
+        "description": "The FX session of an ended turn: the input, the model's messages, each tool call and result. For debugging.",
+        "operationId": "getTurnTranscript",
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Turn Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TranscriptEntry"
+                  },
+                  "title": "Response Getturntranscript"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOutput"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/trends": {
+      "get": {
+        "tags": [
+          "trends"
+        ],
+        "summary": "Get Trends",
+        "description": "Suva's results, growing topics, rejected medical evidence and reversals (suva.trends).",
+        "operationId": "getTrends",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendsOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Get Health",
+        "description": "`ok` when the database answers; the container checks and a monitor call it.",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActInForce": {
+        "properties": {
+          "act": {
+            "type": "string",
+            "title": "Act"
+          },
+          "version": {
+            "type": "string",
+            "format": "date",
+            "title": "Version"
+          },
+          "articles": {
+            "type": "integer",
+            "title": "Articles"
+          },
+          "url_de": {
+            "type": "string",
+            "title": "Url De"
+          },
+          "url_fr": {
+            "type": "string",
+            "title": "Url Fr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "act",
+          "version",
+          "articles",
+          "url_de",
+          "url_fr"
+        ],
+        "title": "ActInForce",
+        "description": "The version of a watched act that is in force today (suva.lawwatch)."
+      },
+      "ActionInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "action",
+            "title": "Kind"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "team",
+              "export"
+            ],
+            "title": "Action"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "action"
+        ],
+        "title": "ActionInput",
+        "description": "A step after the approval; `note` is what the expert wrote, for example the message to a team."
+      },
+      "AnnotationInput": {
+        "properties": {
+          "paragraph": {
+            "type": "string",
+            "title": "Paragraph"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "paragraph"
+        ],
+        "title": "AnnotationInput",
+        "description": "A highlight or a comment on one paragraph of the original ruling. A highlight has the quote and its place in\nthe paragraph text; a comment has a note; a comment on a highlight has both."
+      },
+      "AnnotationOutput": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "paragraph": {
+            "type": "string",
+            "title": "Paragraph"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "paragraph",
+          "quote",
+          "start",
+          "end",
+          "note"
+        ],
+        "title": "AnnotationOutput",
+        "description": "One highlight or comment on a paragraph, as an expert saved it. Every expert sees it."
+      },
+      "AnswerOutput": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationOutput"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/LinkOutput"
+            },
+            "type": "array",
+            "title": "Links"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "citations",
+          "links"
+        ],
+        "title": "AnswerOutput"
+      },
+      "ApproveInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "unapprove"
+            ],
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "ApproveInput"
+      },
+      "Assessment": {
+        "properties": {
+          "relevance": {
+            "type": "number",
+            "title": "Relevance"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Topics"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "references": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "References"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relevance",
+          "topics",
+          "explanation",
+          "references"
+        ],
+        "title": "Assessment",
+        "description": "The relevance agent (suva.relevance)."
+      },
+      "BranchShare": {
+        "properties": {
+          "branch": {
+            "type": "string",
+            "enum": [
+              "accident",
+              "invalidity",
+              "other"
+            ],
+            "title": "Branch"
+          },
+          "rulings": {
+            "type": "integer",
+            "title": "Rulings"
+          },
+          "kept": {
+            "type": "integer",
+            "title": "Kept"
+          }
+        },
+        "type": "object",
+        "required": [
+          "branch",
+          "rulings",
+          "kept"
+        ],
+        "title": "BranchShare",
+        "description": "The rulings of a branch in the labelled quarters that no rule excludes, and how many Suva kept."
+      },
+      "CitationOutput": {
+        "properties": {
+          "ruling": {
+            "type": "string",
+            "title": "Ruling"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ruling",
+          "reference"
+        ],
+        "title": "CitationOutput"
+      },
+      "Claim": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ClaimKind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/Quote"
+            },
+            "type": "array",
+            "title": "Quotes"
+          },
+          "principal": {
+            "type": "boolean",
+            "title": "Principal"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "restated",
+                  "specified",
+                  "new",
+                  "changed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Scope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "force": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Force"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "norms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Norms"
+          },
+          "concepts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Concepts"
+          },
+          "precedents": {
+            "items": {
+              "$ref": "#/components/schemas/Precedent"
+            },
+            "type": "array",
+            "title": "Precedents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "quotes",
+          "principal",
+          "status",
+          "scope",
+          "force",
+          "norms",
+          "concepts",
+          "precedents"
+        ],
+        "title": "Claim",
+        "description": "One statement of the court, with its quotes (a Knowledge object)."
+      },
+      "ClaimKind": {
+        "type": "string",
+        "enum": [
+          "legal_question",
+          "rule_of_law",
+          "application",
+          "finding",
+          "procedural",
+          "outcome"
+        ],
+        "title": "ClaimKind"
+      },
+      "CourtTally": {
+        "properties": {
+          "win": {
+            "type": "integer",
+            "title": "Win"
+          },
+          "partial": {
+            "type": "integer",
+            "title": "Partial"
+          },
+          "loss": {
+            "type": "integer",
+            "title": "Loss"
+          },
+          "court": {
+            "type": "string",
+            "title": "Court"
+          }
+        },
+        "type": "object",
+        "required": [
+          "win",
+          "partial",
+          "loss",
+          "court"
+        ],
+        "title": "CourtTally"
+      },
+      "DayCheck": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "title": "Day"
+          },
+          "listed": {
+            "type": "integer",
+            "title": "Listed"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "listed",
+          "found",
+          "missing"
+        ],
+        "title": "DayCheck",
+        "description": "One bger.ch daily list against the rulings of the quarter: the listed rulings and the ones not loaded."
+      },
+      "DecisionOutput": {
+        "properties": {
+          "case": {
+            "type": "string",
+            "title": "Case"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "text_de": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text De"
+          },
+          "text_fr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text Fr"
+          },
+          "approved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "summary_requested_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Requested At"
+          },
+          "actions": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "team",
+                    "export"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "kb",
+                    "process",
+                    "guideline"
+                  ]
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/EventOutput"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case",
+          "id",
+          "grade",
+          "note",
+          "text_de",
+          "text_fr",
+          "approved_at",
+          "summary_requested_at",
+          "actions",
+          "history"
+        ],
+        "title": "DecisionOutput",
+        "description": "What the experts decided on a ruling: the current state and the history it comes from."
+      },
+      "EditInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "edit",
+            "title": "Kind"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr"
+            ],
+            "title": "Language"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "language",
+          "text"
+        ],
+        "title": "EditInput",
+        "description": "The expert's text of one summary."
+      },
+      "ErrorOutput": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "quarter_not_found",
+              "ruling_not_found",
+              "event_not_found",
+              "annotation_not_found",
+              "job_not_found",
+              "turn_not_found",
+              "invalid_request"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorOutput"
+      },
+      "EventOutput": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "grade",
+              "edit",
+              "approve",
+              "unapprove",
+              "request_summary",
+              "action",
+              "reset"
+            ],
+            "title": "Kind"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "de",
+                  "fr"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "team",
+                  "export"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "kb",
+                  "process",
+                  "guideline"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "kind",
+          "grade",
+          "language",
+          "action",
+          "note",
+          "text"
+        ],
+        "title": "EventOutput",
+        "description": "One entry of the history of a ruling. The app writes its text from `kind` and the fields."
+      },
+      "ExclusionCheck": {
+        "properties": {
+          "quarters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quarters"
+          },
+          "excluded": {
+            "type": "integer",
+            "title": "Excluded"
+          },
+          "relevant": {
+            "type": "integer",
+            "title": "Relevant"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quarters",
+          "excluded",
+          "relevant"
+        ],
+        "title": "ExclusionCheck",
+        "description": "The rulings of the labelled quarters that a rule excludes, and how many of them are on Suva's list."
+      },
+      "Feature": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "branch_accident",
+              "branch_invalidity",
+              "branch_other",
+              "bge_planned",
+              "bench_five",
+              "suva_party"
+            ],
+            "title": "Name"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          },
+          "met": {
+            "type": "boolean",
+            "title": "Met"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points",
+          "met"
+        ],
+        "title": "Feature"
+      },
+      "Force": {
+        "type": "string",
+        "enum": [
+          "requirement",
+          "permission",
+          "prohibition",
+          "definition",
+          "test",
+          "burden"
+        ],
+        "title": "Force"
+      },
+      "Gist": {
+        "properties": {
+          "gist_de": {
+            "type": "string",
+            "title": "Gist De"
+          },
+          "gist_fr": {
+            "type": "string",
+            "title": "Gist Fr"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "holding": {
+            "type": "string",
+            "title": "Holding"
+          },
+          "holding_quote": {
+            "type": "string",
+            "title": "Holding Quote"
+          },
+          "holding_reference": {
+            "type": "string",
+            "title": "Holding Reference"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "suva_angle": {
+            "type": "string",
+            "enum": [
+              "none",
+              "indirect",
+              "direct"
+            ],
+            "title": "Suva Angle"
+          },
+          "suva_note": {
+            "type": "string",
+            "title": "Suva Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "gist_de",
+          "gist_fr",
+          "question",
+          "holding",
+          "holding_quote",
+          "holding_reference",
+          "verified",
+          "suva_angle",
+          "suva_note"
+        ],
+        "title": "Gist",
+        "description": "The gist of an excluded ruling near Suva's areas (suva.gist): enough to decide whether to open it."
+      },
+      "GradeCounts": {
+        "properties": {
+          "grade_4": {
+            "type": "integer",
+            "title": "Grade 4"
+          },
+          "grade_3": {
+            "type": "integer",
+            "title": "Grade 3"
+          },
+          "grade_2": {
+            "type": "integer",
+            "title": "Grade 2"
+          },
+          "grade_1": {
+            "type": "integer",
+            "title": "Grade 1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grade_4",
+          "grade_3",
+          "grade_2",
+          "grade_1"
+        ],
+        "title": "GradeCounts"
+      },
+      "GradeInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "grade",
+            "title": "Kind"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "grade"
+        ],
+        "title": "GradeInput",
+        "description": "The expert's own grade of a ruling; `None` returns to the grade of the system."
+      },
+      "HealthOutput": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthOutput"
+      },
+      "HoldingVerdict": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "restates",
+              "refines",
+              "decides_open_point",
+              "new_question",
+              "departs"
+            ],
+            "title": "Verdict"
+          },
+          "precedents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Precedents"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference",
+          "verdict",
+          "precedents",
+          "explanation"
+        ],
+        "title": "HoldingVerdict"
+      },
+      "JobInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "summarise",
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "JobInput",
+        "description": "Ask the pipeline to work on one ruling: `summarise` writes its Knowledge objects when it has none, then its\nsummaries."
+      },
+      "JobOutput": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "case": {
+            "type": "string",
+            "title": "Case"
+          },
+          "kind": {
+            "type": "string",
+            "const": "summarise",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "case",
+          "kind",
+          "status",
+          "created_at",
+          "finished_at",
+          "error"
+        ],
+        "title": "JobOutput"
+      },
+      "Knowledge": {
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "type": "array",
+            "title": "Claims"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "contribution": {
+            "type": "string",
+            "title": "Contribution"
+          },
+          "novelty": {
+            "type": "string",
+            "enum": [
+              "restated",
+              "specified",
+              "new",
+              "changed"
+            ],
+            "title": "Novelty"
+          },
+          "transferability": {
+            "type": "string",
+            "title": "Transferability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claims",
+          "gaps",
+          "contribution",
+          "novelty",
+          "transferability"
+        ],
+        "title": "Knowledge"
+      },
+      "LawChange": {
+        "properties": {
+          "act": {
+            "type": "string",
+            "title": "Act"
+          },
+          "article": {
+            "type": "string",
+            "title": "Article"
+          },
+          "paragraph": {
+            "type": "string",
+            "title": "Paragraph"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "added",
+              "changed",
+              "removed"
+            ],
+            "title": "Kind"
+          },
+          "in_force": {
+            "type": "string",
+            "format": "date",
+            "title": "In Force"
+          },
+          "de_before": {
+            "type": "string",
+            "title": "De Before"
+          },
+          "de_after": {
+            "type": "string",
+            "title": "De After"
+          },
+          "fr_before": {
+            "type": "string",
+            "title": "Fr Before"
+          },
+          "fr_after": {
+            "type": "string",
+            "title": "Fr After"
+          },
+          "url_de": {
+            "type": "string",
+            "title": "Url De"
+          },
+          "url_fr": {
+            "type": "string",
+            "title": "Url Fr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "act",
+          "article",
+          "paragraph",
+          "kind",
+          "in_force",
+          "de_before",
+          "de_after",
+          "fr_before",
+          "fr_after",
+          "url_de",
+          "url_fr"
+        ],
+        "title": "LawChange",
+        "description": "One paragraph that a version of a watched act added, changed or removed. An empty text: the paragraph is\nmissing on that side."
+      },
+      "LawWatchOutput": {
+        "properties": {
+          "in_force": {
+            "items": {
+              "$ref": "#/components/schemas/ActInForce"
+            },
+            "type": "array",
+            "title": "In Force"
+          },
+          "recent_changes": {
+            "items": {
+              "$ref": "#/components/schemas/LawChange"
+            },
+            "type": "array",
+            "title": "Recent Changes"
+          },
+          "upcoming": {
+            "items": {
+              "$ref": "#/components/schemas/UpcomingItem"
+            },
+            "type": "array",
+            "title": "Upcoming"
+          },
+          "checked": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "in_force",
+          "recent_changes",
+          "upcoming",
+          "checked"
+        ],
+        "title": "LawWatchOutput"
+      },
+      "LegalRule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ClaimKind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/Quote"
+            },
+            "type": "array",
+            "title": "Quotes"
+          },
+          "principal": {
+            "type": "boolean",
+            "title": "Principal"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "restated",
+                  "specified",
+                  "new",
+                  "changed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Scope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "force": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Force"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "norms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Norms"
+          },
+          "concepts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Concepts"
+          },
+          "precedents": {
+            "items": {
+              "$ref": "#/components/schemas/Precedent"
+            },
+            "type": "array",
+            "title": "Precedents"
+          },
+          "case": {
+            "type": "string",
+            "title": "Case"
+          },
+          "decided": {
+            "type": "string",
+            "title": "Decided"
+          },
+          "transferability": {
+            "type": "string",
+            "title": "Transferability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "quotes",
+          "principal",
+          "status",
+          "scope",
+          "force",
+          "norms",
+          "concepts",
+          "precedents",
+          "case",
+          "decided",
+          "transferability"
+        ],
+        "title": "LegalRule",
+        "description": "A rule of law that a ruling of the quarter states (a Knowledge object of kind rule of law), to cite in\nother cases."
+      },
+      "LinkOutput": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "ruling": {
+            "type": "string",
+            "title": "Ruling"
+          },
+          "filter": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "relevant",
+                  "look",
+                  "angle",
+                  "all"
+                ]
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Filter"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "ruling",
+          "filter"
+        ],
+        "title": "LinkOutput"
+      },
+      "MedicalEvidence": {
+        "properties": {
+          "merits": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Merits"
+          },
+          "discussed": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Discussed"
+          },
+          "rejected": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Rejected"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/ReportCount"
+            },
+            "type": "array",
+            "title": "Kinds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "merits",
+          "discussed",
+          "rejected",
+          "kinds"
+        ],
+        "title": "MedicalEvidence",
+        "description": "Per quarter: rulings on the merits, rulings that weigh a medical report, rulings that reject one."
+      },
+      "MonthVolume": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "rulings": {
+            "type": "integer",
+            "title": "Rulings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "rulings"
+        ],
+        "title": "MonthVolume"
+      },
+      "Paragraph": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "header",
+              "facts",
+              "considerations",
+              "operative"
+            ],
+            "title": "Section"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "reference",
+          "text"
+        ],
+        "title": "Paragraph"
+      },
+      "Precedent": {
+        "properties": {
+          "citation": {
+            "type": "string",
+            "title": "Citation"
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "cites",
+              "confirms",
+              "specifies",
+              "departs"
+            ],
+            "title": "Relation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "citation",
+          "relation"
+        ],
+        "title": "Precedent"
+      },
+      "QuarterMeasure": {
+        "properties": {
+          "quarter": {
+            "type": "string",
+            "title": "Quarter"
+          },
+          "relevant": {
+            "type": "integer",
+            "title": "Relevant"
+          },
+          "selected": {
+            "type": "integer",
+            "title": "Selected"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "recall": {
+            "type": "number",
+            "title": "Recall"
+          },
+          "precision": {
+            "type": "number",
+            "title": "Precision"
+          },
+          "f2": {
+            "type": "number",
+            "title": "F2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quarter",
+          "relevant",
+          "selected",
+          "found",
+          "recall",
+          "precision",
+          "f2"
+        ],
+        "title": "QuarterMeasure",
+        "description": "The score against Suva's list of a labelled quarter. The examples of the scorer are not scored and not\ncounted."
+      },
+      "QuarterOutput": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "rulings": {
+            "type": "integer",
+            "title": "Rulings"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/GradeCounts"
+          },
+          "cut_off": {
+            "type": "number",
+            "title": "Cut Off"
+          },
+          "score_scale": {
+            "type": "number",
+            "title": "Score Scale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "rulings",
+          "counts",
+          "cut_off",
+          "score_scale"
+        ],
+        "title": "QuarterOutput"
+      },
+      "Quote": {
+        "properties": {
+          "paragraph": {
+            "type": "string",
+            "title": "Paragraph"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "paragraph",
+          "reference",
+          "text",
+          "verified"
+        ],
+        "title": "Quote"
+      },
+      "ReportCount": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "polydisciplinary",
+              "internal",
+              "expert",
+              "treating",
+              "other"
+            ],
+            "title": "Kind"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "count"
+        ],
+        "title": "ReportCount"
+      },
+      "RequestInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "request_summary",
+            "title": "Kind"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "RequestInput",
+        "description": "Ask for the summary of a ruling (the jobs endpoint records it)."
+      },
+      "ResetOutput": {
+        "properties": {
+          "event_id": {
+            "type": "integer",
+            "title": "Event Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id"
+        ],
+        "title": "ResetOutput",
+        "description": "A reset of all decisions; undo it with its event id."
+      },
+      "Reversal": {
+        "properties": {
+          "court": {
+            "type": "string",
+            "title": "Court"
+          },
+          "merits": {
+            "type": "integer",
+            "title": "Merits"
+          },
+          "allowed": {
+            "type": "integer",
+            "title": "Allowed"
+          },
+          "partly_allowed": {
+            "type": "integer",
+            "title": "Partly Allowed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "court",
+          "merits",
+          "allowed",
+          "partly_allowed"
+        ],
+        "title": "Reversal"
+      },
+      "RuleFeature": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "branch_accident",
+              "branch_invalidity",
+              "branch_other",
+              "bge_planned",
+              "bench_five",
+              "suva_party"
+            ],
+            "title": "Name"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points"
+        ],
+        "title": "RuleFeature"
+      },
+      "RulesInput": {
+        "properties": {
+          "features": {
+            "additionalProperties": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0
+            },
+            "propertyNames": {
+              "enum": [
+                "branch_accident",
+                "branch_invalidity",
+                "branch_other",
+                "bge_planned",
+                "bench_five",
+                "suva_party"
+              ]
+            },
+            "type": "object",
+            "title": "Features"
+          },
+          "cut_off": {
+            "type": "number",
+            "maximum": 1.5,
+            "minimum": 0.0,
+            "title": "Cut Off"
+          },
+          "review_from": {
+            "type": "number",
+            "maximum": 1.5,
+            "minimum": 0.0,
+            "title": "Review From"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "features",
+          "cut_off",
+          "review_from"
+        ],
+        "title": "RulesInput",
+        "description": "The rules of the grade that the experts save: the points of each feature and the two thresholds."
+      },
+      "RulesOutput": {
+        "properties": {
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/RuleFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "cut_off": {
+            "type": "number",
+            "title": "Cut Off"
+          },
+          "review_from": {
+            "type": "number",
+            "title": "Review From"
+          },
+          "saved": {
+            "type": "boolean",
+            "title": "Saved"
+          },
+          "score_scale": {
+            "type": "number",
+            "title": "Score Scale"
+          },
+          "feature_cap": {
+            "type": "number",
+            "title": "Feature Cap"
+          },
+          "agent_weight": {
+            "type": "number",
+            "title": "Agent Weight"
+          },
+          "measures": {
+            "items": {
+              "$ref": "#/components/schemas/QuarterMeasure"
+            },
+            "type": "array",
+            "title": "Measures"
+          },
+          "exclusions": {
+            "$ref": "#/components/schemas/ExclusionCheck"
+          },
+          "branches": {
+            "items": {
+              "$ref": "#/components/schemas/BranchShare"
+            },
+            "type": "array",
+            "title": "Branches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "features",
+          "cut_off",
+          "review_from",
+          "saved",
+          "score_scale",
+          "feature_cap",
+          "agent_weight",
+          "measures",
+          "exclusions",
+          "branches"
+        ],
+        "title": "RulesOutput",
+        "description": "The shortlist rules: the features with their points, the thresholds, and their measures on Suva's lists."
+      },
+      "RulingDetail": {
+        "properties": {
+          "case": {
+            "type": "string",
+            "title": "Case"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "decided": {
+            "type": "string",
+            "title": "Decided"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr",
+              "it"
+            ],
+            "title": "Language"
+          },
+          "chamber": {
+            "type": "string",
+            "title": "Chamber"
+          },
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "dismissed",
+              "allowed",
+              "partly_allowed",
+              "not_entered",
+              "struck_off",
+              "other"
+            ],
+            "title": "Outcome"
+          },
+          "bench": {
+            "type": "integer",
+            "title": "Bench"
+          },
+          "branch": {
+            "type": "string",
+            "enum": [
+              "accident",
+              "invalidity",
+              "other"
+            ],
+            "title": "Branch"
+          },
+          "suva_party": {
+            "type": "boolean",
+            "title": "Suva Party"
+          },
+          "bge_planned": {
+            "type": "boolean",
+            "title": "Bge Planned"
+          },
+          "simplified": {
+            "type": "boolean",
+            "title": "Simplified"
+          },
+          "grade": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "title": "Grade"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "include_rule",
+              "triage_keep",
+              "triage_not_kept",
+              "review_band",
+              "gist_angle",
+              "near",
+              "far"
+            ],
+            "title": "Basis"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "other_area",
+                  "not_entered",
+                  "struck_off",
+                  "single_judge",
+                  "low_score",
+                  "not_scored"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "baseline": {
+            "type": "number",
+            "title": "Baseline"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "triage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "keep",
+                  "leave_out",
+                  "unsure"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Triage"
+          },
+          "near": {
+            "type": "boolean",
+            "title": "Near"
+          },
+          "angle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "indirect",
+                  "direct"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Angle"
+          },
+          "assessed": {
+            "type": "boolean",
+            "title": "Assessed"
+          },
+          "summarised": {
+            "type": "boolean",
+            "title": "Summarised"
+          },
+          "novelty": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "restated",
+                  "specified",
+                  "new",
+                  "changed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Novelty"
+          },
+          "case_law_changed": {
+            "type": "boolean",
+            "title": "Case Law Changed"
+          },
+          "bger_url": {
+            "type": "string",
+            "title": "Bger Url"
+          },
+          "ecli": {
+            "type": "string",
+            "title": "Ecli"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "causality",
+              "pension",
+              "integrity",
+              "evidence",
+              "allowance",
+              "revision",
+              "psychic",
+              "overcompensation",
+              "integration",
+              "procedure",
+              "disease",
+              "earnings",
+              "closure",
+              "other"
+            ],
+            "title": "Topic"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "alert": {
+            "type": "boolean",
+            "title": "Alert"
+          },
+          "laws_cited": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Laws Cited"
+          },
+          "contribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contribution"
+          },
+          "chamber_name": {
+            "type": "string",
+            "title": "Chamber Name"
+          },
+          "lower_court": {
+            "type": "string",
+            "title": "Lower Court"
+          },
+          "parties": {
+            "type": "string",
+            "title": "Parties"
+          },
+          "judges": {
+            "type": "string",
+            "title": "Judges"
+          },
+          "operative_part": {
+            "type": "string",
+            "title": "Operative Part"
+          },
+          "precedents_cited": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Precedents Cited"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/Feature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "assessment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Assessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TriageOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "movement": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingVerdict"
+            },
+            "type": "array",
+            "title": "Movement"
+          },
+          "knowledge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Knowledge"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Summary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gist": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gist"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "why": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Why"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paragraphs": {
+            "items": {
+              "$ref": "#/components/schemas/Paragraph"
+            },
+            "type": "array",
+            "title": "Paragraphs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case",
+          "id",
+          "decided",
+          "published",
+          "language",
+          "chamber",
+          "area",
+          "subject",
+          "outcome",
+          "bench",
+          "branch",
+          "suva_party",
+          "bge_planned",
+          "simplified",
+          "grade",
+          "basis",
+          "reason",
+          "rule",
+          "baseline",
+          "score",
+          "rank",
+          "triage",
+          "near",
+          "angle",
+          "assessed",
+          "summarised",
+          "novelty",
+          "case_law_changed",
+          "bger_url",
+          "ecli",
+          "topic",
+          "signals",
+          "alert",
+          "laws_cited",
+          "contribution",
+          "chamber_name",
+          "lower_court",
+          "parties",
+          "judges",
+          "operative_part",
+          "precedents_cited",
+          "features",
+          "assessment",
+          "check",
+          "movement",
+          "knowledge",
+          "summary",
+          "gist",
+          "why",
+          "paragraphs"
+        ],
+        "title": "RulingDetail",
+        "description": "One ruling with everything that the reading pane shows."
+      },
+      "RulingRow": {
+        "properties": {
+          "case": {
+            "type": "string",
+            "title": "Case"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "decided": {
+            "type": "string",
+            "title": "Decided"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr",
+              "it"
+            ],
+            "title": "Language"
+          },
+          "chamber": {
+            "type": "string",
+            "title": "Chamber"
+          },
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "dismissed",
+              "allowed",
+              "partly_allowed",
+              "not_entered",
+              "struck_off",
+              "other"
+            ],
+            "title": "Outcome"
+          },
+          "bench": {
+            "type": "integer",
+            "title": "Bench"
+          },
+          "branch": {
+            "type": "string",
+            "enum": [
+              "accident",
+              "invalidity",
+              "other"
+            ],
+            "title": "Branch"
+          },
+          "suva_party": {
+            "type": "boolean",
+            "title": "Suva Party"
+          },
+          "bge_planned": {
+            "type": "boolean",
+            "title": "Bge Planned"
+          },
+          "simplified": {
+            "type": "boolean",
+            "title": "Simplified"
+          },
+          "grade": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "title": "Grade"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "include_rule",
+              "triage_keep",
+              "triage_not_kept",
+              "review_band",
+              "gist_angle",
+              "near",
+              "far"
+            ],
+            "title": "Basis"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "other_area",
+                  "not_entered",
+                  "struck_off",
+                  "single_judge",
+                  "low_score",
+                  "not_scored"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "baseline": {
+            "type": "number",
+            "title": "Baseline"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "triage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "keep",
+                  "leave_out",
+                  "unsure"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Triage"
+          },
+          "near": {
+            "type": "boolean",
+            "title": "Near"
+          },
+          "angle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "indirect",
+                  "direct"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Angle"
+          },
+          "assessed": {
+            "type": "boolean",
+            "title": "Assessed"
+          },
+          "summarised": {
+            "type": "boolean",
+            "title": "Summarised"
+          },
+          "novelty": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "restated",
+                  "specified",
+                  "new",
+                  "changed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Novelty"
+          },
+          "case_law_changed": {
+            "type": "boolean",
+            "title": "Case Law Changed"
+          },
+          "bger_url": {
+            "type": "string",
+            "title": "Bger Url"
+          },
+          "ecli": {
+            "type": "string",
+            "title": "Ecli"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "causality",
+              "pension",
+              "integrity",
+              "evidence",
+              "allowance",
+              "revision",
+              "psychic",
+              "overcompensation",
+              "integration",
+              "procedure",
+              "disease",
+              "earnings",
+              "closure",
+              "other"
+            ],
+            "title": "Topic"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "alert": {
+            "type": "boolean",
+            "title": "Alert"
+          },
+          "laws_cited": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Laws Cited"
+          },
+          "contribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case",
+          "id",
+          "decided",
+          "published",
+          "language",
+          "chamber",
+          "area",
+          "subject",
+          "outcome",
+          "bench",
+          "branch",
+          "suva_party",
+          "bge_planned",
+          "simplified",
+          "grade",
+          "basis",
+          "reason",
+          "rule",
+          "baseline",
+          "score",
+          "rank",
+          "triage",
+          "near",
+          "angle",
+          "assessed",
+          "summarised",
+          "novelty",
+          "case_law_changed",
+          "bger_url",
+          "ecli",
+          "topic",
+          "signals",
+          "alert",
+          "laws_cited",
+          "contribution"
+        ],
+        "title": "RulingRow",
+        "description": "One ruling of the quarter, as the lists show it. Every ruling is listed, also the excluded ones."
+      },
+      "Scope": {
+        "type": "string",
+        "enum": [
+          "accident",
+          "general_part",
+          "branch_specific",
+          "procedure"
+        ],
+        "title": "Scope"
+      },
+      "Signal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "change",
+              "specify",
+              "confirm",
+              "leading"
+            ],
+            "title": "Kind"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference",
+            "default": ""
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote",
+            "default": ""
+          },
+          "precedents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Precedents",
+            "default": []
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "wording",
+              "bge",
+              "movement",
+              "knowledge"
+            ],
+            "title": "Source",
+            "default": "wording"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "Signal",
+        "description": "One sign that the ruling moves case law, with the words of the court when there are any."
+      },
+      "StepOutput": {
+        "properties": {
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "arguments": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Arguments"
+          },
+          "start_ms": {
+            "type": "integer",
+            "title": "Start Ms"
+          },
+          "end_ms": {
+            "type": "integer",
+            "title": "End Ms"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "result": {
+            "type": "string",
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tool",
+          "arguments",
+          "start_ms",
+          "end_ms",
+          "status",
+          "summary",
+          "result"
+        ],
+        "title": "StepOutput",
+        "description": "One tool call of the assistant."
+      },
+      "Summary": {
+        "properties": {
+          "text_de": {
+            "type": "string",
+            "title": "Text De"
+          },
+          "text_fr": {
+            "type": "string",
+            "title": "Text Fr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text_de",
+          "text_fr"
+        ],
+        "title": "Summary"
+      },
+      "TopicGrowth": {
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "causality",
+              "pension",
+              "integrity",
+              "evidence",
+              "allowance",
+              "revision",
+              "psychic",
+              "overcompensation",
+              "integration",
+              "procedure",
+              "disease",
+              "earnings",
+              "closure",
+              "other"
+            ],
+            "title": "Topic"
+          },
+          "counts": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Counts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic",
+          "counts"
+        ],
+        "title": "TopicGrowth"
+      },
+      "TopicTally": {
+        "properties": {
+          "win": {
+            "type": "integer",
+            "title": "Win"
+          },
+          "partial": {
+            "type": "integer",
+            "title": "Partial"
+          },
+          "loss": {
+            "type": "integer",
+            "title": "Loss"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "causality",
+              "pension",
+              "integrity",
+              "evidence",
+              "allowance",
+              "revision",
+              "psychic",
+              "overcompensation",
+              "integration",
+              "procedure",
+              "disease",
+              "earnings",
+              "closure",
+              "other"
+            ],
+            "title": "Topic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "win",
+          "partial",
+          "loss",
+          "topic"
+        ],
+        "title": "TopicTally"
+      },
+      "TranscriptEntry": {
+        "properties": {
+          "at_ms": {
+            "type": "integer",
+            "title": "At Ms"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant",
+              "tool_call",
+              "tool_result"
+            ],
+            "title": "Kind"
+          },
+          "tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at_ms",
+          "kind",
+          "tool",
+          "text"
+        ],
+        "title": "TranscriptEntry",
+        "description": "One message of the FX session of a turn: what the model got and gave (for debugging)."
+      },
+      "TrendsOutput": {
+        "properties": {
+          "quarters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quarters"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/MonthVolume"
+            },
+            "type": "array",
+            "title": "Months"
+          },
+          "suva_topics": {
+            "items": {
+              "$ref": "#/components/schemas/TopicTally"
+            },
+            "type": "array",
+            "title": "Suva Topics"
+          },
+          "suva_courts": {
+            "items": {
+              "$ref": "#/components/schemas/CourtTally"
+            },
+            "type": "array",
+            "title": "Suva Courts"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/TopicGrowth"
+            },
+            "type": "array",
+            "title": "Topics"
+          },
+          "medical": {
+            "$ref": "#/components/schemas/MedicalEvidence"
+          },
+          "reversal": {
+            "items": {
+              "$ref": "#/components/schemas/Reversal"
+            },
+            "type": "array",
+            "title": "Reversal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quarters",
+          "months",
+          "suva_topics",
+          "suva_courts",
+          "topics",
+          "medical",
+          "reversal"
+        ],
+        "title": "TrendsOutput",
+        "description": "The trends over every quarter of the corpus (suva.trends)."
+      },
+      "TriageOutput": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "Brief scratchpad: what the tools showed and which earlier decisions compare."
+          },
+          "criterion": {
+            "type": "string",
+            "enum": [
+              "moves_case_law",
+              "ruling_of_principle",
+              "suva_practice",
+              "transferable_general_part",
+              "routine_application",
+              "case_specific_evidence",
+              "outside_accident_insurance"
+            ],
+            "title": "Criterion"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "leave_out",
+              "unsure"
+            ],
+            "title": "Decision"
+          },
+          "analogues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Analogues",
+            "description": "The earlier rulings whose Suva decision you followed."
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "criterion",
+          "decision",
+          "analogues",
+          "explanation"
+        ],
+        "title": "TriageOutput"
+      },
+      "TurnInput": {
+        "properties": {
+          "conversation": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Conversation"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr",
+              "en"
+            ],
+            "title": "Language"
+          },
+          "quarter": {
+            "type": "string",
+            "title": "Quarter"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conversation",
+          "question",
+          "language",
+          "quarter"
+        ],
+        "title": "TurnInput",
+        "description": "A question to the app assistant. `conversation` groups the turns; the assistant sees the earlier ones."
+      },
+      "TurnOutput": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "conversation": {
+            "type": "string",
+            "title": "Conversation"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepOutput"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "conversation",
+          "question",
+          "status",
+          "created_at",
+          "finished_at",
+          "steps",
+          "answer",
+          "error"
+        ],
+        "title": "TurnOutput"
+      },
+      "UpcomingItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fedlex",
+              "bill",
+              "initiative",
+              "motion",
+              "postulate",
+              "interpellation"
+            ],
+            "title": "Kind"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "title_de": {
+            "type": "string",
+            "title": "Title De"
+          },
+          "title_fr": {
+            "type": "string",
+            "title": "Title Fr"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "status_de": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status De"
+          },
+          "status_fr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Fr"
+          },
+          "acts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Acts"
+          },
+          "articles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Articles"
+          },
+          "url_de": {
+            "type": "string",
+            "title": "Url De"
+          },
+          "url_fr": {
+            "type": "string",
+            "title": "Url Fr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "number",
+          "title_de",
+          "title_fr",
+          "date",
+          "status_de",
+          "status_fr",
+          "acts",
+          "articles",
+          "url_de",
+          "url_fr"
+        ],
+        "title": "UpcomingItem",
+        "description": "An adopted version of a watched act that is not in force yet (Fedlex), or open business of the Federal\nAssembly that names a watched act."
+      },
+      "Why": {
+        "properties": {
+          "why_de": {
+            "type": "string",
+            "title": "Why De"
+          },
+          "why_fr": {
+            "type": "string",
+            "title": "Why Fr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "why_de",
+          "why_fr"
+        ],
+        "title": "Why",
+        "description": "The legal reason for the grade (suva.why), for grades 2 to 4."
+      }
+    }
+  }
+}

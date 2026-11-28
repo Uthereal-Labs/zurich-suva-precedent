@@ -1,0 +1,45 @@
+// Rows for the tests of src/lib. Each test gives only the fields that it reads.
+
+import type { Row } from "./data";
+
+export function makeRow(fields: Partial<Row> = {}): Row {
+  return {
+    case: "8C_1/2026",
+    id: "8C_1-2026",
+    decided: "2026-04-01",
+    published: null,
+    language: "de",
+    chamber: "8C",
+    area: "Unfallversicherung",
+    subject: "Unfallversicherung",
+    outcome: "dismissed",
+    bench: 3,
+    branch: "accident",
+    suva_party: false,
+    bge_planned: false,
+    simplified: false,
+    grade: 1,
+    basis: "far",
+    reason: null,
+    rule: null,
+    baseline: 0,
+    score: 0,
+    rank: null,
+    triage: null,
+    near: false,
+    angle: null,
+    assessed: false,
+    summarised: false,
+    novelty: null,
+    case_law_changed: false,
+    bger_url: "",
+    ecli: "ECLI:CH:BGER:2026:8C.1.2026",
+    topic: "other",
+    signals: [],
+    alert: false,
+    laws_cited: {},
+    contribution: null,
+    effective: 1,
+    ...fields,
+  } as Row;
+}

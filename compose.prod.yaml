@@ -1,0 +1,23 @@
+# The app on the server (make deploy): images from the registry, TLS and basic auth in Caddy.
+# Settings come from .env on the host, which `infra/app/deploy.sh` writes from SSM Parameter Store.
+services:
+  api:
+    image: ${SUVA_REGISTRY}/suva-api:${SUVA_TAG}
+    build: !reset null
+
+  web:
+    image: ${SUVA_REGISTRY}/suva-web:${SUVA_TAG}
+    build: !reset null
+    ports: !override
+      - "80:80"
+      - "443:443"
+    environment:
+      SUVA_SITE: ${SUVA_SITE}
+      SUVA_AUTH: "on"
+      SUVA_AUTH_USER: ${SUVA_AUTH_USER}
+      SUVA_AUTH_HASH: ${SUVA_AUTH_HASH}
+    volumes:
+      - caddy:/data
+
+volumes:
+  caddy:

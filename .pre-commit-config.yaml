@@ -1,0 +1,61 @@
+# Install once with `make install`. Run on all files with `make check`.
+# Ruff, ty and pytest come from uv.lock, so local runs and CI use the same versions.
+exclude: ^(judgements/|tests/fixtures/)|\.pdf$
+
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: trailing-whitespace
+  - id: end-of-file-fixer
+  - id: check-yaml
+    args: [--unsafe]  # syntax only: Compose files use the custom tags !reset and !override
+  - id: check-toml
+  - id: check-json
+  - id: check-merge-conflict
+  - id: check-added-large-files
+    args: ["--maxkb=2048"]
+  - id: detect-private-key
+
+- repo: local
+  hooks:
+  - id: uv-lock
+    name: uv.lock Is Current
+    entry: uv lock --check
+    language: system
+    pass_filenames: false
+    files: ^(pyproject\.toml|uv\.lock)$
+  - id: ruff-check
+    name: Ruff Lint (auto-fix)
+    entry: uv run --frozen ruff check --fix --exit-non-zero-on-fix
+    language: system
+    types_or: [python, pyi]
+  - id: ruff-format
+    name: Ruff Format
+    entry: uv run --frozen ruff format
+    language: system
+    types_or: [python, pyi]
+  - id: ty
+    name: Typecheck (ty)
+    entry: uv run --frozen ty check
+    language: system
+    pass_filenames: false
+    files: ^(src/|tests/|pyproject\.toml$)
+  - id: pytest
+    name: Tests (pytest)
+    entry: uv run --frozen pytest -q
+    language: system
+    pass_filenames: false
+    files: ^(src/|tests/|judgements/|pyproject\.toml$)
+  - id: web-check
+    name: Web (tsc, oxlint, vitest)
+    entry: npm --prefix src/web run --silent check
+    language: system
+    pass_filenames: false
+    files: ^src/web/
+  - id: openapi
+    name: API spec and TypeScript types are current
+    entry: make -s openapi
+    language: system
+    pass_filenames: false
+    files: ^(src/suva/|src/web/openapi\.json$|src/web/src/api/schema\.ts$|src/web/tools/openapi/)

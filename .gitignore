@@ -1,0 +1,38 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Model weights and checkpoints — do not commit these
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+build/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+
+# Crawled court data (shared as a GitHub release asset, see docs/DATA.md)
+data/
+
+
+# FX harness build (make fx)
+.tools/
+
+# Pitch deck: review pictures and the demo film (see pitch/README.md)
+pitch/out/
+pitch/video/

@@ -1,0 +1,6 @@
+@page { size: A4; margin: 14mm 14mm; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9pt; line-height: 1.35; color: #111; }
+h1 { font-size: 15pt; margin: 0 0 6pt; } h2 { font-size: 11.5pt; margin: 10pt 0 4pt; border-bottom: 1px solid #ccc; } h3 { font-size: 10pt; margin: 8pt 0 3pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0; font-size: 8pt; } th, td { border: 1px solid #ccc; padding: 2pt 4pt; text-align: left; vertical-align: top; } th { background: #f2f2f2; }
+pre { font-size: 7pt; background: #f7f7f7; padding: 5pt; line-height: 1.2; white-space: pre; } code { font-size: 8pt; }
+p, ul { margin: 3pt 0; } li { margin: 1pt 0; }
