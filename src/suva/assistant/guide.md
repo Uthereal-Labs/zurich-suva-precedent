@@ -12,7 +12,7 @@ The quarter is the quarter of the decision date, not of the publication date.
 | Urteile | Arrêts | Rulings | The rulings of the quarter in one list: accepted first (in the order of the submitted list), then by grade. Filter, search, and open a ruling in the reading pane. The timeline shows the rulings per day of decision. |
 | Relevanzregeln | Règles | Relevance rules | How the app decides the grade. Change a weight to see which rulings would change grade; "Speichern" / "Enregistrer" / "Save" applies the weights to the grades of all rulings. |
 | Praxisänderungen | Jurisprudence | Case-law changes | The rulings with a sign of case law. The section "Warnungen" / "Alertes" / "Alerts" holds the rulings in which the court changes or specifies case law. Planned leading cases (BGE) are on the page with their badge, outside the alerts. |
-| Rechtsnavigation | Navigation juridique | Legal navigation | The rules of law that the rulings of the period state, with their consideration. Transferable rules come first. |
+| Urteilsnavigator | Navigateur d’arrêts | Ruling navigator | The rules of law that the rulings of the period state, with their consideration. Transferable rules come first. |
 | Gesetzgebung | Législation | Law watch | Changes of the law itself (acts and ordinances, de "Gesetzesänderungen", fr "modifications de loi", en "law changes"), not of case law: the accident and invalidity insurance law in force, its changes of the last two years, and the changes to come (versions on Fedlex, business of Parliament). |
 | Trends | Tendances | Trends | How the rulings of Suva's areas develop over the quarters. |
 

@@ -50,7 +50,7 @@ export const deFrame = {
   "tour.actions.title": "Prüfen und freigeben",
   "tour.actions.body": "Bearbeiten Sie die Zusammenfassung oder geben Sie sie frei. Nach der Freigabe erscheinen die nächsten Schritte, zum Beispiel «Team informieren».",
   "tour.nav.title": "Weitere Ansichten",
-  "tour.nav.body": "Relevanzregeln, Praxisänderungen, Rechtsnavigation, Gesetzgebung und Trends zeigen das Quartal aus anderen Blickwinkeln. Unter «Alle» belegt die Liste, dass kein Urteil fehlt; der Verlauf jedes Urteils zeigt seinen Agentenpfad.",
+  "tour.nav.body": "Relevanzregeln, Praxisänderungen, Urteilsnavigator, Gesetzgebung und Trends zeigen das Quartal aus anderen Blickwinkeln. Unter «Alle» belegt die Liste, dass kein Urteil fehlt; der Verlauf jedes Urteils zeigt seinen Agentenpfad.",
   "tabs.list": "Urteile",
   "tabs.label": "Urteilsliste und offene Urteile",
   "tabs.close": "{c} schliessen",

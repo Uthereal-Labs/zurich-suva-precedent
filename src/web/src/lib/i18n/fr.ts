@@ -235,7 +235,7 @@ export const fr: Record<BaseKey, string> = {
   "strip.missing": "{n} manquant par rapport à bger.ch",
   "tip.reconciled": "Comparé à {n} listes quotidiennes de bger.ch",
   "nav.watch": "Législation",
-  "nav.claims": "Navigation juridique",
+  "nav.claims": "Navigateur d’arrêts",
   "strip.title": "arrêts retenus",
   "strip.titleOne": "arrêt retenu",
   "strip.titleNone": "Aucun arrêt retenu",

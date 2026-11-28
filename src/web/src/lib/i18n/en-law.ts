@@ -35,7 +35,7 @@ export const enLaw: Record<LawKey, string> = {
   "watch.changedArticles": "Changed articles: {a}",
   "watch.openFedlex": "Open on Fedlex",
   "watch.openParliament": "Open on parlament.ch",
-  "claims.title": "Legal navigation",
+  "claims.title": "Ruling navigator",
   "claims.lead": "The rules of law that the rulings of the period set or confirm, with their consideration. Transferable rules come first: they help in other open cases.",
   "claims.pending": "No rules of law are available for the period yet.",
   "claims.search": "Search a rule or a concept",

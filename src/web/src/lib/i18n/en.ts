@@ -235,7 +235,7 @@ export const en: Record<BaseKey, string> = {
   "strip.missing": "{n} missing against bger.ch",
   "tip.reconciled": "Reconciled with {n} daily lists of bger.ch",
   "nav.watch": "Law watch",
-  "nav.claims": "Legal navigation",
+  "nav.claims": "Ruling navigator",
   "strip.title": "accepted rulings",
   "strip.titleOne": "accepted ruling",
   "strip.titleNone": "No accepted rulings",

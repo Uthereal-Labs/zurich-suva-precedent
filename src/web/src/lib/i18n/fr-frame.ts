@@ -51,7 +51,7 @@ export const frFrame: Record<FrameKey, string> = {
   "tour.actions.title": "Contrôler et valider",
   "tour.actions.body": "Modifiez le résumé ou validez-le. Après la validation, les étapes suivantes apparaissent, par exemple « Informer l'équipe ».",
   "tour.nav.title": "Autres vues",
-  "tour.nav.body": "Règles, Jurisprudence, Navigation juridique, Législation et Tendances montrent le trimestre sous d'autres angles. Sous « Tous », la liste prouve qu'aucun arrêt ne manque ; l'historique de chaque arrêt montre le parcours des agents.",
+  "tour.nav.body": "Règles, Jurisprudence, Navigateur d’arrêts, Législation et Tendances montrent le trimestre sous d'autres angles. Sous « Tous », la liste prouve qu'aucun arrêt ne manque ; l'historique de chaque arrêt montre le parcours des agents.",
   "tabs.list": "Arrêts",
   "tabs.label": "Liste des arrêts et arrêts ouverts",
   "tabs.close": "Fermer {c}",

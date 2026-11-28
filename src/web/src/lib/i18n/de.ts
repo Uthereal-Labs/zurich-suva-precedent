@@ -234,7 +234,7 @@ export const de = {
   "strip.missing": "{n} fehlen gegenüber bger.ch",
   "tip.reconciled": "Mit {n} Tageslisten von bger.ch abgeglichen",
   "nav.watch": "Gesetzgebung",
-  "nav.claims": "Rechtsnavigation",
+  "nav.claims": "Urteilsnavigator",
   "strip.title": "angenommene Urteile",
   "strip.titleOne": "angenommenes Urteil",
   "strip.titleNone": "Keine angenommenen Urteile",

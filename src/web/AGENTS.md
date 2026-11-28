@@ -35,7 +35,7 @@ consideration in the original text.
 
 | Depth | Screen | Rule |
 | --- | --- | --- |
-| List | Briefing, Legal navigation | Dense rows that the user can sort and scan. No cards for more than ten items. A Briefing row reads like a note: grade, ruling and court, what the ruling decides (the gist of its Knowledge objects) with its main acts, its topic and "Open". A rejected ruling whose gist sees a direct angle for Suva has the flag "Prüfen" (an ink outline with an eye, Tag tone `check`): a hint to open it first, never a change of the grade. The filter "Suva-Bezug" shows the rejected rulings with a direct or indirect gist angle. |
+| List | Briefing, Ruling navigator | Dense rows that the user can sort and scan. No cards for more than ten items. A Briefing row reads like a note: grade, ruling and court, what the ruling decides (the gist of its Knowledge objects) with its main acts, its topic and "Open". A rejected ruling whose gist sees a direct angle for Suva has the flag "Prüfen" (an ink outline with an eye, Tag tone `check`): a hint to open it first, never a change of the grade. The filter "Suva-Bezug" shows the rejected rulings with a direct or indirect gist angle. |
 | Item | The reading pane | Three compact view tabs on top (Summary, Original ruling, History), each with a short hint of what it holds. Order: identity, title, case-law alert, relevance, summaries. Actions stay in the bottom bar. |
 | Source | Original ruling, History | Each claim on the item links here. |
 

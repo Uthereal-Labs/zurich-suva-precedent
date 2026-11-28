@@ -33,7 +33,7 @@ export const deLaw = {
   "watch.changedArticles": "Geänderte Artikel: {a}",
   "watch.openFedlex": "Auf Fedlex öffnen",
   "watch.openParliament": "Auf parlament.ch öffnen",
-  "claims.title": "Rechtsnavigation",
+  "claims.title": "Urteilsnavigator",
   "claims.lead": "Die Rechtssätze, die die Urteile des Zeitraums aufstellen oder bestätigen, mit ihrer Erwägung. Übertragbare Sätze stehen oben: sie helfen in anderen offenen Fällen.",
   "claims.pending": "Für den Zeitraum liegen noch keine Rechtssätze vor.",
   "claims.search": "Rechtssatz oder Begriff suchen",

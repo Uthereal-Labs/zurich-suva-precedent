@@ -35,7 +35,7 @@ export const frLaw: Record<LawKey, string> = {
   "watch.changedArticles": "Articles modifiés : {a}",
   "watch.openFedlex": "Ouvrir sur Fedlex",
   "watch.openParliament": "Ouvrir sur parlament.ch",
-  "claims.title": "Navigation juridique",
+  "claims.title": "Navigateur d’arrêts",
   "claims.lead": "Les principes juridiques que les arrêts de la période posent ou confirment, avec leur considérant. Les principes transposables figurent en haut : ils servent dans d'autres cas ouverts.",
   "claims.pending": "Aucun principe juridique n'est encore disponible pour la période.",
   "claims.search": "Chercher un principe ou une notion",

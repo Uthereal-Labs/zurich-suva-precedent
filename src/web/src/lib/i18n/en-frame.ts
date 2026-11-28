@@ -51,7 +51,7 @@ export const enFrame: Record<FrameKey, string> = {
   "tour.actions.title": "Check and approve",
   "tour.actions.body": "Edit the summary or approve it. After approval the next steps appear, for example “Inform the team”.",
   "tour.nav.title": "More views",
-  "tour.nav.body": "Relevance rules, Case-law changes, Legal navigation, Law watch and Trends show the quarter from other angles. Under “All” the list proves that no ruling is missing; the history of each ruling shows its agent trace.",
+  "tour.nav.body": "Relevance rules, Case-law changes, Ruling navigator, Law watch and Trends show the quarter from other angles. Under “All” the list proves that no ruling is missing; the history of each ruling shows its agent trace.",
   "tabs.list": "Rulings",
   "tabs.label": "Ruling list and open rulings",
   "tabs.close": "Close {c}",
