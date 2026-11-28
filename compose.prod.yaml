@@ -13,7 +13,7 @@ services:
       - "443:443"
     environment:
       SUVA_SITE: ${SUVA_SITE}
-      SUVA_AUTH: "on"
+      SUVA_AUTH: ${SUVA_AUTH:-on}  # SSM /suva-app/SUVA_AUTH=off opens the app without a password
       SUVA_AUTH_USER: ${SUVA_AUTH_USER}
       SUVA_AUTH_HASH: ${SUVA_AUTH_HASH}
     volumes:
